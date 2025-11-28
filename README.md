@@ -23,7 +23,7 @@
 
 ```
 hook-skills/
-├── inject_py_skill_context.py           # Python 技能 Hook - 指令注入
+├── inject_context_python-coding-standard.py  # Python 编码标准 Hook - 指令注入
 ├── inject_py_skill.py                  # Python 完整版 Hook - 文件内容注入
 ├── inject_context_julia-repl-server.py # Julia REPL Server Hook
 ├── check_hook.py                        # Hook 测试脚本
@@ -46,7 +46,7 @@ hook-skills/
 将以下命令绑定到 Claude Code 的 `UserPromptSubmit` Hook 事件：
 
 ```bash
-python -u ./inject_py_skill_context.py
+python -u ./inject_context_python-coding-standard.py
 ```
 
 #### Julia REPL Server Hook
@@ -106,7 +106,7 @@ python check_hook.py
 
 ## 📚 Hook 脚本详解
 
-### inject_py_skill_context.py (简化版)
+### inject_context_python-coding-standard.py (Python 编码标准 Hook)
 
 **功能**: 关键词检测 + 指令注入
 - 检测用户输入中的 "py" 和 "skill" 关键词
@@ -208,7 +208,7 @@ condition_met = repl_found or (jl_found and server_found)
 
 1. **复制现有脚本**:
    ```bash
-   cp inject_py_skill_context.py inject_new_skill_context.py
+   cp inject_context_python-coding-standard.py inject_new_skill_context.py
    ```
 
 2. **修改关键词检测**:
@@ -263,7 +263,7 @@ print(">>> [DEBUG] 调试信息", file=sys.stderr)
 
 **手动测试**:
 ```bash
-echo '{"prompt": "py skill test"}' | python inject_py_skill_context.py
+echo '{"prompt": "py skill test"}' | python inject_context_python-coding-standard.py
 ```
 
 ## 🤝 贡献指南
